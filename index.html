@@ -2475,10 +2475,10 @@ function modelCards(){
 
 /* ---------- BENCHMARKS ---------- */
 /* Numbers copied from public leaderboards on the read date below. Nothing here is estimated except the "fits in 100 GB" grouping for language models. */
-const BENCH_DATE = 'Nov 28, 2026';
+const BENCH_DATE = 'Nov 29, 2026';
 /* Where each library model stands on a public leaderboard, copied from the boards on RANK_DATE. Higher is better.
    Models missing from RANK are not on the board yet. One board per category, so scores compare within a category only. */
-const RANK_DATE = 'Nov 28, 2026';
+const RANK_DATE = 'Nov 29, 2026';
 const RANK_BOARD = {
   video:{name:'Artificial Analysis Video Arena', what:'text to video, Elo', url:'https://artificialanalysis.ai/video/leaderboard/text-to-video?open-weights=true'},
   image:{name:'Artificial Analysis Image Arena', what:'text to image, Elo', url:'https://artificialanalysis.ai/image/leaderboard/text-to-image?open-weights=true'},
@@ -2491,7 +2491,7 @@ const RANK = {
   'minimax-h3':1164, 'ltx-25':938,
   'ming-image-02':1095, 'h3-image':1067, 'qwen-image-21':1049, 'flux3-klein':1040, 'fibo-20':1037, 'flux2-dev':1000, 'z-image-turbo':937, 'qwen-image':911, 'flux2-klein':838,
   'hunyuan3d-21':1271, 'trellis2':1128, 'triposr':1080,
-  'fish-drama-3':1280, 'ming3-tts':1179, 'phonon-31m':1106, 'step-audio-editx':1100, 'kokoro':1060,
+  'fish-drama-3':1280, 'ming3-tts':1179, 'phonon-31m':1107, 'step-audio-editx':1101, 'kokoro':1060,
   'ling32-air':23, 'nanbeige43-33b':20, 'inkling2-mini':20, 'qwen38-27b':20, 'k2-horizon-32b':14, 'k2-horizon-mova':14, 'nemotron35-super-vl':14, 'lfm3-17b':6, 'gpt-oss-120b':4,
 };
 function rankOf(m){
@@ -2524,11 +2524,11 @@ const ELO_RANK_COLS = [['r','#','num'], ...ELO_COLS];
 const T_ROWS = [
   {n:'Ling-3.2-air', by:'InclusionAI', p:'124B · 5.5B active', ii:23, sp:null, tm:null, g:'lib', lib:'ling32-air'},
   {n:'Nanbeige4.3-33B', by:'Nanbeige', p:'33B', ii:20, sp:null, tm:null, g:'lib', lib:'nanbeige43-33b'},
-  {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:166, tm:15.2, g:'lib', lib:'inkling2-mini'},
-  {n:'Qwen3.8 27B (Xhigh)', s:'Qwen3.8 27B', by:'Alibaba', p:'27B', ii:20, sp:58, tm:31.8, g:'lib', lib:'qwen38-27b'},
+  {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:161, tm:15.7, g:'lib', lib:'inkling2-mini'},
+  {n:'Qwen3.8 27B (Xhigh)', s:'Qwen3.8 27B', by:'Alibaba', p:'27B', ii:20, sp:61, tm:30.0, g:'lib', lib:'qwen38-27b'},
   {n:'K2 Horizon 32B', by:'Institute of Foundation Models', p:'32B', ii:14, sp:null, tm:null, g:'lib', lib:'k2-horizon-32b'},
   {n:'K2 Horizon MoVA 36B A4B', s:'K2 Horizon MoVA', by:'Institute of Foundation Models', p:'36B · 4B active', ii:14, sp:null, tm:null, g:'lib', lib:'k2-horizon-mova'},
-  {n:'Nemotron 3.5 Super VL', by:'NVIDIA', p:'120B · 12B active', ii:14, sp:380, tm:3.6, g:'lib', lib:'nemotron35-super-vl'},
+  {n:'Nemotron 3.5 Super VL', by:'NVIDIA', p:'120B · 12B active', ii:14, sp:366, tm:3.7, g:'lib', lib:'nemotron35-super-vl'},
 ];
 const IMG = [
   {r:1, n:'Ming-Image-0.2-Design', s:'Ming-Image-0.2', by:'inclusionAI', e:1095, ci:'±12', v:4996, d:'Nov 2026', g:'lib', lib:'ming-image-02'},
@@ -2552,11 +2552,11 @@ const I2V = [
   {r:6, n:'LTX-2.3 Pro', s:'LTX-2.3', by:'Lightricks', e:838, ci:'±15', v:5735, d:'Mar 2026', g:'open', run:'The previous LTX release'},
 ];
 const TTS = [
-  {r:1, n:'Fish Audio Drama 3', s:'Fish Drama 3', by:'Fish Audio', e:1280, ci:'±15', v:2167, d:'Oct 2026', g:'lib', lib:'fish-drama-3'},
-  {r:3, n:'Breeze TTS 2', by:'BreezeBlue', e:1231, ci:'±12', v:3265, d:'Aug 2026', g:'open', run:'3B', lic:'Non-commercial weights'},
-  {r:4, n:'Ming-3.0-tts', by:'inclusionAI', e:1179, ci:'±12', v:2902, d:'Oct 2026', g:'lib', lib:'ming3-tts'},
-  {r:5, n:'Phonon 31M (English)', s:'Phonon 31M', by:'Phonon', e:1106, ci:'±13', v:2142, d:'Oct 2026', g:'lib', lib:'phonon-31m'},
-  {r:6, n:'Fish Audio S2 Pro', s:'Fish S2 Pro', by:'Fish Audio', e:1104, ci:'±11', v:3164, d:'Mar 2026', g:'open', run:'4.6B', lic:'Fish Audio Research License, non-commercial', note:'Step-Audio-EditX, in your library, is four points behind at 1,100'},
+  {r:1, n:'Fish Audio Drama 3', s:'Fish Drama 3', by:'Fish Audio', e:1280, ci:'±15', v:2197, d:'Oct 2026', g:'lib', lib:'fish-drama-3'},
+  {r:3, n:'Breeze TTS 2', by:'BreezeBlue', e:1231, ci:'±12', v:3339, d:'Aug 2026', g:'open', run:'3B', lic:'Non-commercial weights'},
+  {r:4, n:'Ming-3.0-tts', by:'inclusionAI', e:1179, ci:'±12', v:2975, d:'Oct 2026', g:'lib', lib:'ming3-tts'},
+  {r:5, n:'Phonon 31M (English)', s:'Phonon 31M', by:'Phonon', e:1107, ci:'±13', v:2165, d:'Oct 2026', g:'lib', lib:'phonon-31m'},
+  {r:6, n:'Fish Audio S2 Pro', s:'Fish S2 Pro', by:'Fish Audio', e:1105, ci:'±11', v:3184, d:'Mar 2026', g:'open', run:'4.6B', lic:'Fish Audio Research License, non-commercial', note:'Step-Audio-EditX, in your library, is four points behind at 1,101'},
 ];
 const R3D = [
   {r:2, n:'TRELLIS-3DGS', s:'TRELLIS', by:'Microsoft', e:1399, v:4844, g:'open', run:'Gaussian-splat output. The same model with mesh output scores 1,303', lic:'MIT'},
@@ -2570,7 +2570,7 @@ const BENCH = {
   text:{label:'Language', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis, open source models','https://artificialanalysis.ai/models/open-source']],
     method:TOP_NOTE + ' The Intelligence Index v5.0.1 combines 9 evaluations. Speed and time per task are measured on API providers, not on your GPU. Fit is estimated from parameter count.',
-    take:'The new Ling-3.2-air leads at 23; it fits only at 4-bit, at about 68 GB. Nanbeige4.3-33B, Inkling 2 Mini and Qwen3.8 27B tie at 20, and Inkling finishes a task in 15.2 minutes against 31.8 for Qwen. K2 Horizon 32B, K2 Horizon MoVA 36B A4B and Nemotron 3.5 Super VL tie for fifth at 14, so all seven are shown; Nemotron is the fastest at 380 tokens per second. All seven are in your library.',
+    take:'The new Ling-3.2-air leads at 23; it fits only at 4-bit, at about 68 GB. Nanbeige4.3-33B, Inkling 2 Mini and Qwen3.8 27B tie at 20, and Inkling finishes a task in 15.7 minutes against 30.0 for Qwen. K2 Horizon 32B, K2 Horizon MoVA 36B A4B and Nemotron 3.5 Super VL tie for fifth at 14, so all seven are shown; Nemotron is the fastest at 366 tokens per second. All seven are in your library.',
     cards:[
       {title:'Intelligence', sub:'Artificial Analysis Intelligence Index · Higher is better', key:'ii', vlabel:'Intelligence Index', max:25, step:5, wide:true},
       {title:'Output speed', sub:'Output tokens per second on API providers · Higher is better', key:'sp', vlabel:'Tokens per second', max:400, step:100},
@@ -2593,7 +2593,7 @@ const BENCH = {
   speech:{label:'Speech', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis Speech Arena, provider voices','https://artificialanalysis.ai/text-to-speech/leaderboard']],
     method:TOP_NOTE + ' Elo ratings come from blind pairwise votes on each provider’s own voices. # is the rank among open-weights models.',
-    take:'Fish Audio Drama 3 leads at 1,280 Elo. Three of the five are in your library: Drama 3, Ming-3.0-tts (1,179) and Phonon 31M (1,106). Breeze TTS 2 (1,231) and Fish Audio S2 Pro (1,104) have non-commercial weights. Step-Audio-EditX, in your library, is four points behind S2 Pro at 1,100.',
+    take:'Fish Audio Drama 3 leads at 1,280 Elo. Three of the five are in your library: Drama 3, Ming-3.0-tts (1,179) and Phonon 31M (1,107). Breeze TTS 2 (1,231) and Fish Audio S2 Pro (1,105) have non-commercial weights. Step-Audio-EditX, in your library, is four points behind S2 Pro at 1,101.',
     cards:[{title:'Text to speech', sub:'AA Speech Arena · Elo · Higher is better · Axis starts at 1,000', key:'e', vlabel:'Elo', base:1000, max:1300, step:100, wide:true, rows:TTS, cols:ELO_RANK_COLS}]},
   '3d':{label:'3D', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['3D Arena on Hugging Face','https://huggingface.co/spaces/3d-arena/3d-arena']],
