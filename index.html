@@ -674,6 +674,7 @@ const M = [
   {id:'minicpm-v47',cat:'chat',name:'MiniCPM-V 4.7 35B-A3B',maker:'OpenBMB',params:'35B MoE · 3B active',date:'Oct 2026',variants:[{p:'BF16',gb:77},{p:'FP8',gb:39},{p:'Q4',gb:19}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'Understands single images, several images and video, and is tuned to run on small devices.',q:'MiniCPM-V-4.7'},
   {id:'inkling2-mini',cat:'chat',name:'Inkling 2 Mini',maker:'Thinking Machines',params:'26.4B MoE · 3.4B active',date:'Nov 2026',variants:[{p:'NVFP4 + MXFP8',gb:32}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'Reads images as well as text, ties for the top Intelligence Index score here and finishes tasks far faster than the others at that level, with a 1M-token context window. The makers recommend 32 GB of VRAM.',ctx:1048576,q:'Inkling-2-Mini'},
   {id:'ripple-65b',cat:'chat',name:'Ripple-65B Preview',maker:'Ricursive Intelligence',params:'65B dense',date:'Nov 2026',variants:[{p:'FP8',gb:71},{p:'NVFP4',gb:36}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'A dense model trained from scratch for agentic coding, with a 1M-token context window. Its makers report strong Terminal-Bench scores; it is not on the Intelligence Index yet.',ctx:1048576,q:'Ripple-65B-Preview'},
+  {id:'minicpm5-15b',cat:'chat',name:'MiniCPM5-15B-A2.5B',maker:'OpenBMB',params:'15B MoE · 2.5B active',date:'Nov 2026',variants:[{p:'BF16',gb:33}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'A 15B mixture-of-experts model built for on-device agents: it plans, calls tools and works through a task step by step. Apache 2.0 license, with BF16 weights of about 30 GB.',q:'MiniCPM5-15B-A2.5B'},
   {id:'lfm3-17b',cat:'chat',name:'LFM3-1.7B',maker:'Liquid AI',params:'1.7B',date:'Oct 2026',variants:[{p:'BF16',gb:4},{p:'Q4',gb:1}],lic:'limited',license:'LFM Open License 1.0',licNote:'Free commercial use under $10M yearly revenue.',tags:['new'],blurb:'A tiny agent model with a 256K-token context window that fits on a phone or laptop at about 1 GB.',ctx:262144,q:'LFM3-1.7B'},
 ];
 const byId = Object.fromEntries(M.map(m => [m.id, m]));
@@ -1470,7 +1471,7 @@ const TWIN = {'minimax-h3':'h3','minimax-h3-singularity':'h3','ltx-25':'h3','wan
   'f-gemma4':'pollchat','f-gemini-lite':'pollchat','f-groq-qwen':'pollchat','f-groq-oss':'pollchat','f-gemini-flash':'pollchat','f-or-minimax':'pollchat','f-openrouter':'pollchat',
   'h3-image':'zimage','flux3-klein':'klein','fibo-20':'zimage','moss-image':'zimage','idol':'hunyuan3d',
   'fish-drama-3':'chatterbox','ming3-tts':'chatterbox','zonos3-mini':'chatterbox','audio8-air':'chatterbox','phonon-31m':'chatterbox','underdog-woof':'chatterbox','tiny-voca':'chatterbox',
-  'nanbeige43-33b':'pollchat','nemotron35-super-vl':'pollchat','flint':'pollchat','minicpm-v47':'pollchat','lfm3-17b':'pollchat','inkling2-mini':'pollchat','ripple-65b':'pollchat','ling32-air':'pollchat','ming-image-02':'zimage','unlimited-svg':'zimage'};
+  'nanbeige43-33b':'pollchat','nemotron35-super-vl':'pollchat','flint':'pollchat','minicpm-v47':'pollchat','lfm3-17b':'pollchat','inkling2-mini':'pollchat','ripple-65b':'pollchat','ling32-air':'pollchat','ming-image-02':'zimage','unlimited-svg':'zimage','minicpm5-15b':'pollchat'};
 const SAME = {'minimax-h3':1,'z-image-turbo':1,'flux2-klein':1,'qwen-image-21':1,'hunyuan3d-21':1,'chatterbox-ml':1,'ace-step-15':1,'gpt-oss-20b':1};
 const runFor = m => (m && (m.run || TWIN[m.id])) || null;
 const LANG_CODE = {English:'en',Hebrew:'he',Arabic:'ar',Chinese:'zh',Danish:'da',Dutch:'nl',Finnish:'fi',French:'fr',German:'de',Greek:'el',Hindi:'hi',Italian:'it',Japanese:'ja',Korean:'ko',Malay:'ms',Norwegian:'no',Polish:'pl',Portuguese:'pt',Russian:'ru',Spanish:'es',Swahili:'sw',Swedish:'sv',Turkish:'tr'};
@@ -2476,10 +2477,10 @@ function modelCards(){
 
 /* ---------- BENCHMARKS ---------- */
 /* Numbers copied from public leaderboards on the read date below. Nothing here is estimated except the "fits in 100 GB" grouping for language models. */
-const BENCH_DATE = 'Dec 3, 2026';
+const BENCH_DATE = 'Dec 4, 2026';
 /* Where each library model stands on a public leaderboard, copied from the boards on RANK_DATE. Higher is better.
    Models missing from RANK are not on the board yet. One board per category, so scores compare within a category only. */
-const RANK_DATE = 'Dec 3, 2026';
+const RANK_DATE = 'Dec 4, 2026';
 const RANK_BOARD = {
   video:{name:'Artificial Analysis Video Arena', what:'text to video, Elo', url:'https://artificialanalysis.ai/video/leaderboard/text-to-video?open-weights=true'},
   image:{name:'Artificial Analysis Image Arena', what:'text to image, Elo', url:'https://artificialanalysis.ai/image/leaderboard/text-to-image?open-weights=true'},
@@ -2491,7 +2492,7 @@ const RANK_UNIT = {video:'Elo', image:'Elo', '3d':'3D Arena score', speech:'Elo'
 const RANK = {
   'minimax-h3':1164, 'ltx-25':939,
   'ming-image-02':1093, 'h3-image':1065, 'qwen-image-21':1047, 'flux3-klein':1039, 'fibo-20':1037, 'flux2-dev':1000, 'z-image-turbo':936, 'qwen-image':911, 'flux2-klein':838,
-  'hunyuan3d-21':1271, 'trellis2':1128, 'triposr':1080,
+  'hunyuan3d-21':1271, 'trellis2':1127, 'triposr':1080,
   'fish-drama-3':1282, 'ming3-tts':1180, 'phonon-31m':1108, 'step-audio-editx':1100, 'kokoro':1060,
   'ling32-air':23, 'nanbeige43-33b':20, 'inkling2-mini':20, 'qwen38-27b':20, 'k2-horizon-32b':14, 'k2-horizon-mova':14, 'nemotron35-super-vl':14, 'lfm3-17b':6, 'gpt-oss-120b':4,
 };
@@ -2525,11 +2526,11 @@ const ELO_RANK_COLS = [['r','#','num'], ...ELO_COLS];
 const T_ROWS = [
   {n:'Ling-3.2-air', by:'InclusionAI', p:'124B · 5.5B active', ii:23, sp:null, tm:null, g:'lib', lib:'ling32-air'},
   {n:'Nanbeige4.3-33B', by:'Nanbeige', p:'33B', ii:20, sp:null, tm:null, g:'lib', lib:'nanbeige43-33b'},
-  {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:151, tm:16.7, g:'lib', lib:'inkling2-mini'},
-  {n:'Qwen3.8 27B (Xhigh)', s:'Qwen3.8 27B', by:'Alibaba', p:'27B', ii:20, sp:68, tm:27.0, g:'lib', lib:'qwen38-27b'},
+  {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:147, tm:17.2, g:'lib', lib:'inkling2-mini'},
+  {n:'Qwen3.8 27B (Xhigh)', s:'Qwen3.8 27B', by:'Alibaba', p:'27B', ii:20, sp:66, tm:27.9, g:'lib', lib:'qwen38-27b'},
   {n:'K2 Horizon 32B', by:'Institute of Foundation Models', p:'32B', ii:14, sp:null, tm:null, g:'lib', lib:'k2-horizon-32b'},
   {n:'K2 Horizon MoVA 36B A4B', s:'K2 Horizon MoVA', by:'Institute of Foundation Models', p:'36B · 4B active', ii:14, sp:null, tm:null, g:'lib', lib:'k2-horizon-mova'},
-  {n:'Nemotron 3.5 Super VL', by:'NVIDIA', p:'120B · 12B active', ii:14, sp:330, tm:4.1, g:'lib', lib:'nemotron35-super-vl'},
+  {n:'Nemotron 3.5 Super VL', by:'NVIDIA', p:'120B · 12B active', ii:14, sp:341, tm:4.0, g:'lib', lib:'nemotron35-super-vl'},
 ];
 const IMG = [
   {r:1, n:'Ming-Image-0.2-Design', s:'Ming-Image-0.2', by:'inclusionAI', e:1093, ci:'±12', v:5111, d:'Nov 2026', g:'lib', lib:'ming-image-02'},
@@ -2560,18 +2561,18 @@ const TTS = [
   {r:6, n:'Fish Audio S2 Pro', s:'Fish S2 Pro', by:'Fish Audio', e:1106, ci:'±11', v:3190, d:'Mar 2026', g:'open', run:'4.6B', lic:'Fish Audio Research License, non-commercial', note:'Step-Audio-EditX, in your library, is six points behind at 1,100'},
 ];
 const R3D = [
-  {r:2, n:'TRELLIS-3DGS', s:'TRELLIS', by:'Microsoft', e:1399, v:4844, g:'open', run:'Gaussian-splat output. The same model with mesh output scores 1,303', lic:'MIT'},
+  {r:2, n:'TRELLIS-3DGS', s:'TRELLIS', by:'Microsoft', e:1398, v:4844, g:'open', run:'Gaussian-splat output. The same model with mesh output scores 1,303', lic:'MIT'},
   {r:8, n:'Hunyuan3D-2', by:'Tencent', e:1284, v:5252, g:'open', lic:'Tencent Hunyuan Community License'},
   {r:9, n:'Hunyuan3D-2.1', by:'Tencent', e:1271, v:2240, g:'lib', lib:'hunyuan3d-21'},
-  {r:10, n:'SAM-3D-Objects-3DGS', s:'SAM 3D Objects', by:'Meta', e:1269, v:1436, g:'open', lic:'SAM License'},
-  {r:11, n:'InstantMesh', by:'TencentARC', e:1269, v:11617, g:'open'},
+  {r:10, n:'InstantMesh', by:'TencentARC', e:1269, v:11617, g:'open'},
+  {r:11, n:'SAM-3D-Objects-3DGS', s:'SAM 3D Objects', by:'Meta', e:1268, v:1437, g:'open', lic:'SAM License'},
 ];
 const TOP_NOTE = 'Only models you can download and run in up to 100 GB of VRAM are shown. Commercial and closed models are left out. Modes or previews of the same model count once, at their best score.';
 const BENCH = {
   text:{label:'Language', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis, open source models','https://artificialanalysis.ai/models/open-source']],
     method:TOP_NOTE + ' The Intelligence Index v5.0.1 combines 9 evaluations. Speed and time per task are measured on API providers, not on your GPU. Fit is estimated from parameter count.',
-    take:'The new Ling-3.2-air leads at 23; it fits only at 4-bit, at about 68 GB. Nanbeige4.3-33B, Inkling 2 Mini and Qwen3.8 27B tie at 20, and Inkling finishes a task in 16.7 minutes against 27.0 for Qwen. K2 Horizon 32B, K2 Horizon MoVA 36B A4B and Nemotron 3.5 Super VL tie for fifth at 14, so all seven are shown; Nemotron is the fastest at 330 tokens per second. All seven are in your library.',
+    take:'The new Ling-3.2-air leads at 23; it fits only at 4-bit, at about 68 GB. Nanbeige4.3-33B, Inkling 2 Mini and Qwen3.8 27B tie at 20, and Inkling finishes a task in 17.2 minutes against 27.9 for Qwen. K2 Horizon 32B, K2 Horizon MoVA 36B A4B and Nemotron 3.5 Super VL tie for fifth at 14, so all seven are shown; Nemotron is the fastest at 341 tokens per second. All seven are in your library.',
     cards:[
       {title:'Intelligence', sub:'Artificial Analysis Intelligence Index · Higher is better', key:'ii', vlabel:'Intelligence Index', max:25, step:5, wide:true},
       {title:'Output speed', sub:'Output tokens per second on API providers · Higher is better', key:'sp', vlabel:'Tokens per second', max:400, step:100},
@@ -2599,7 +2600,7 @@ const BENCH = {
   '3d':{label:'3D', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['3D Arena on Hugging Face','https://huggingface.co/spaces/3d-arena/3d-arena']],
     method:TOP_NOTE + ' 3D Arena ranks image-to-3D models by human votes between two results. New models start at 1,200, where the axis starts. # is the overall rank, including commercial models.',
-    take:'TRELLIS with Gaussian-splat output leads the open models at 1,399. Hunyuan3D 2.1 (1,271) is the only library model in the top five. TRELLIS.2 (1,128) and TripoSR (1,080) are not.',
+    take:'TRELLIS with Gaussian-splat output leads the open models at 1,398. Hunyuan3D 2.1 (1,271) is the only library model in the top five. TRELLIS.2 (1,127) and TripoSR (1,080) are not.',
     cards:[{title:'Image to 3D', sub:'3D Arena · Elo-style score · Higher is better · Axis starts at 1,200', key:'e', vlabel:'Score', base:1200, max:1400, step:50, wide:true, rows:R3D, cols:[['r','#','num'],['n','Model'],['by','Creator'],['e','Score','num'],['v','Votes','num']]}]},
 };
 const fmtNum = v => Number(v).toLocaleString('en-US');
