@@ -642,6 +642,7 @@ const M = [
   {id:'flux3-klein',cat:'image',name:'FLUX 3 Image Klein',maker:'Black Forest Labs',params:'5.6B + 4B encoder',date:'Oct 2026',variants:[{p:'BF16',gb:31},{p:'FP8',gb:26},{p:'NVFP4',gb:25}],lic:'limited',license:'FLUX Kommunity License',licNote:'Non-commercial use, plus commercial use of outputs under $5M yearly revenue. The recommended prompt upsampler adds about 28 GB.',tags:['new'],blurb:'Editing and generation in one model, with up to 10 reference images and boxes in the prompt to place things.',steps:16,q:'flux-3-image-klein'},
   {id:'fibo-20',cat:'image',name:'Fibo 2.0',maker:'Bria',params:'8B',date:'Oct 2026',variants:[{p:'BF16',gb:18}],lic:'nc',license:'CC BY-NC 4.0',licNote:'Non-commercial only. Commercial use needs an agreement with Bria.',tags:['new'],blurb:'Generation and editing in one model, steered by structured JSON prompts for lighting, camera and layout. Trained only on licensed data.',steps:30,q:'Fibo-2.0'},
   {id:'moss-image',cat:'image',name:'MOSS-Image',maker:'OpenMOSS',params:'5.1B',date:'Oct 2026',variants:[{p:'BF16',gb:12}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'A small Apache-licensed model that takes plain prompts, tag lists or JSON layouts to place text and objects.',steps:30,q:'MOSS-Image'},
+  {id:'nemotron-labs-image',cat:'image',name:'Nemotron-Labs-Image-30B-A3B',maker:'NVIDIA',params:'33B total',date:'Nov 2026',variants:[{p:'BF16',gb:72}],lic:'nc',license:'NVIDIA License',licNote:'Research and evaluation only. Commercial use is not granted; NVIDIA itself may use it commercially.',tags:['new'],blurb:'An autoregressive image generator built on discrete visual tokens, and the image part of NVIDIA’s Nemotron-Labs visual creation framework. The weights are stored as FP32, about 130 GB on disk, so BF16 is the practical size.',q:'Nemotron-Labs-Image-30B-A3B'},
 
   {id:'trellis2',cat:'3d',name:'TRELLIS.2',maker:'Microsoft',params:'4B',date:'Dec 2025',variants:[{p:'BF16',gb:24}],lic:'open',license:'MIT',tags:[],blurb:'One image to a 3D asset with PBR materials, at up to 1536³ resolution, under the permissive MIT license.',steps:25,q:'TRELLIS.2',opts:{tex:true}},
   {id:'hunyuan3d-21',cat:'3d',name:'Hunyuan3D 2.1',maker:'Tencent Hunyuan',params:'3.3B shape + 2B paint',date:'Jun 2025',variants:[{p:'Shape + paint',gb:29},{p:'Shape only',gb:10}],lic:'limited',license:'Tencent Hunyuan Community License',licNote:'Commercial use allowed with conditions. Not licensed in the EU, UK or South Korea.',tags:[],blurb:'Clean, production-ready meshes with physically based textures. Run shape only to save VRAM.',steps:30,q:'Hunyuan3D-2.1',opts:{tex:true}},
@@ -677,6 +678,7 @@ const M = [
   {id:'ripple-65b',cat:'chat',name:'Ripple-65B Preview',maker:'Ricursive Intelligence',params:'65B dense',date:'Nov 2026',variants:[{p:'FP8',gb:71},{p:'NVFP4',gb:36}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'A dense model trained from scratch for agentic coding, with a 1M-token context window. Its makers report strong Terminal-Bench scores; it is not on the Intelligence Index yet.',ctx:1048576,q:'Ripple-65B-Preview'},
   {id:'minicpm5-15b',cat:'chat',name:'MiniCPM5-15B-A2.5B',maker:'OpenBMB',params:'15B MoE · 2.5B active',date:'Nov 2026',variants:[{p:'BF16',gb:33}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'A 15B mixture-of-experts model built for on-device agents: it plans, calls tools and works through a task step by step. Apache 2.0 license, with BF16 weights of about 30 GB.',q:'MiniCPM5-15B-A2.5B'},
   {id:'lfm3-17b',cat:'chat',name:'LFM3-1.7B',maker:'Liquid AI',params:'1.7B',date:'Oct 2026',variants:[{p:'BF16',gb:4},{p:'Q4',gb:1}],lic:'limited',license:'LFM Open License 1.0',licNote:'Free commercial use under $10M yearly revenue.',tags:['new'],blurb:'A tiny agent model with a 256K-token context window that fits on a phone or laptop at about 1 GB.',ctx:262144,q:'LFM3-1.7B'},
+  {id:'wemm-video-35b-a3b',cat:'chat',name:'WeMM-Video-35B-A3B',maker:'Tencent',params:'35B MoE · 3B active',date:'Nov 2026',variants:[{p:'BF16',gb:80},{p:'FP8',gb:42},{p:'Q4',gb:26}],lic:'open',license:'Apache 2.0',tags:['new'],blurb:'Reads video with its soundtrack, plus audio, images and text, in Chinese and English. It answers questions about what it sees and hears.',ctx:262144,q:'WeMM-Video-35BA3B'},
 ];
 const byId = Object.fromEntries(M.map(m => [m.id, m]));
 
@@ -1463,7 +1465,7 @@ const QSIZE = {'1:1':[1328,1328],'4:5':[1140,1472],'3:4':[1140,1472],'16:9':[166
 const RUN_NAME = {h3:'MiniMax H3', pollinations:'FLUX on Pollinations', zimage:'Z-Image Turbo', klein:'FLUX.2 [klein] 4B', qwenimg:'Qwen-Image-2.1', hunyuan3d:'Hunyuan3D 2.1', chatterbox:'Chatterbox', ace:'ACE-Step 1.5', pollchat:'gpt-oss-20b'};
 const RUN_HOST = k => (k === 'pollinations' || k === 'pollchat') ? 'Pollinations' : 'Hugging Face';
 /* Library models and key-only APIs that are not connected run on their twin: the same model where a free Space exists, otherwise the closest one. */
-const TWIN = {'minimax-h3':'h3','minimax-h3-singularity':'h3','ltx-25':'h3','wan22':'h3','wan22-animate':'h3','hunyuanvideo-15':'h3',
+const TWIN = {'nemotron-labs-image':'zimage','wemm-video-35b-a3b':'pollchat','qwen4-35b-a3b':'pollchat','minimax-h3':'h3','minimax-h3-singularity':'h3','ltx-25':'h3','wan22':'h3','wan22-animate':'h3','hunyuanvideo-15':'h3',
   'flux2-dev':'klein','qwen-image-21':'qwenimg','qwen-image':'qwenimg','z-image-turbo':'zimage','flux2-klein':'klein',
   'trellis2':'hunyuan3d','hunyuan3d-21':'hunyuan3d','triposr':'hunyuan3d','hi3d-10':'hunyuan3d',
   'chatterbox-ml':'chatterbox','step-audio-editx':'chatterbox','kokoro':'chatterbox','ace-step-15':'ace',
@@ -2478,10 +2480,10 @@ function modelCards(){
 
 /* ---------- BENCHMARKS ---------- */
 /* Numbers copied from public leaderboards on the read date below. Nothing here is estimated except the "fits in 100 GB" grouping for language models. */
-const BENCH_DATE = 'Dec 5, 2026';
+const BENCH_DATE = 'Dec 6, 2026';
 /* Where each library model stands on a public leaderboard, copied from the boards on RANK_DATE. Higher is better.
    Models missing from RANK are not on the board yet. One board per category, so scores compare within a category only. */
-const RANK_DATE = 'Dec 5, 2026';
+const RANK_DATE = 'Dec 6, 2026';
 const RANK_BOARD = {
   video:{name:'Artificial Analysis Video Arena', what:'text to video, Elo', url:'https://artificialanalysis.ai/video/leaderboard/text-to-video?open-weights=true'},
   image:{name:'Artificial Analysis Image Arena', what:'text to image, Elo', url:'https://artificialanalysis.ai/image/leaderboard/text-to-image?open-weights=true'},
@@ -2493,7 +2495,7 @@ const RANK_UNIT = {video:'Elo', image:'Elo', '3d':'3D Arena score', speech:'Elo'
 const RANK = {
   'minimax-h3':1164, 'ltx-25':939,
   'ming-image-02':1093, 'h3-image':1065, 'qwen-image-21':1047, 'flux3-klein':1039, 'fibo-20':1037, 'flux2-dev':1000, 'z-image-turbo':936, 'qwen-image':911, 'flux2-klein':838,
-  'hunyuan3d-21':1271, 'trellis2':1128, 'triposr':1081,
+  'hunyuan3d-21':1271, 'trellis2':1128, 'triposr':1080,
   'fish-drama-3':1281, 'ming3-tts':1180, 'phonon-31m':1105, 'step-audio-editx':1099, 'kokoro':1060,
   'qwen4-35b-a3b':25, 'ling32-air':23, 'nanbeige43-33b':20, 'inkling2-mini':20, 'qwen38-27b':20, 'k2-horizon-32b':14, 'k2-horizon-mova':14, 'nemotron35-super-vl':14, 'minicpm5-15b':11, 'lfm3-17b':6, 'gpt-oss-120b':4,
 };
@@ -2525,7 +2527,7 @@ const GROUP_COLOR = {lib:'var(--c-lib)', open:'var(--c-open)', ref:'var(--c-ref)
 const ELO_COLS = [['n','Model'],['e','Elo','num'],['ci','95% CI','num'],['v','Votes','num'],['d','Released']];
 const ELO_RANK_COLS = [['r','#','num'], ...ELO_COLS];
 const T_ROWS = [
-  {n:'Qwen4 35B A3B (Xhigh)', s:'Qwen4 35B A3B', by:'Alibaba', p:'35B · 3B active', ii:25, sp:222, tm:15.4, g:'lib', lib:'qwen4-35b-a3b'},
+  {n:'Qwen4 35B A3B (Xhigh)', s:'Qwen4 35B A3B', by:'Alibaba', p:'35B · 3B active', ii:25, sp:225, tm:15.2, g:'lib', lib:'qwen4-35b-a3b'},
   {n:'Ling-3.2-air', by:'InclusionAI', p:'124B · 5.5B active', ii:23, sp:null, tm:null, g:'lib', lib:'ling32-air'},
   {n:'Nanbeige4.3-33B', by:'Nanbeige', p:'33B', ii:20, sp:null, tm:null, g:'lib', lib:'nanbeige43-33b'},
   {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:164, tm:15.4, g:'lib', lib:'inkling2-mini'},
@@ -2563,11 +2565,11 @@ const TTS = [
   {r:6, n:'Phonon 31M (English)', s:'Phonon 31M', by:'Phonon', e:1105, ci:'±13', v:2204, d:'Oct 2026', g:'lib', lib:'phonon-31m'},
 ];
 const R3D = [
-  {r:2, n:'TRELLIS-3DGS', s:'TRELLIS', by:'Microsoft', e:1398, v:4845, g:'open', run:'Gaussian-splat output. The same model with mesh output scores 1,302', lic:'MIT'},
+  {r:2, n:'TRELLIS-3DGS', s:'TRELLIS', by:'Microsoft', e:1398, v:4846, g:'open', run:'Gaussian-splat output. The same model with mesh output scores 1,302', lic:'MIT'},
   {r:8, n:'Hunyuan3D-2', by:'Tencent', e:1284, v:5253, g:'open', lic:'Tencent Hunyuan Community License'},
   {r:9, n:'Hunyuan3D-2.1', by:'Tencent', e:1271, v:2240, g:'lib', lib:'hunyuan3d-21'},
-  {r:10, n:'SAM-3D-Objects-3DGS', s:'SAM 3D Objects', by:'Meta', e:1268, v:1439, g:'open', lic:'SAM License'},
-  {r:11, n:'InstantMesh', by:'TencentARC', e:1268, v:11617, g:'open'},
+  {r:10, n:'InstantMesh', by:'TencentARC', e:1269, v:11618, g:'open'},
+  {r:11, n:'SAM-3D-Objects-3DGS', s:'SAM 3D Objects', by:'Meta', e:1268, v:1439, g:'open', lic:'SAM License'},
 ];
 const TOP_NOTE = 'Only models you can download and run in up to 100 GB of VRAM are shown. Commercial and closed models are left out. Modes or previews of the same model count once, at their best score.';
 const BENCH = {
@@ -2602,7 +2604,7 @@ const BENCH = {
   '3d':{label:'3D', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['3D Arena on Hugging Face','https://huggingface.co/spaces/3d-arena/3d-arena']],
     method:TOP_NOTE + ' 3D Arena ranks image-to-3D models by human votes between two results. New models start at 1,200, where the axis starts. # is the overall rank, including commercial models.',
-    take:'TRELLIS with Gaussian-splat output leads the open models at 1,398. Hunyuan3D 2.1 (1,271) is the only library model in the top five. TRELLIS.2 (1,128) and TripoSR (1,081) are not.',
+    take:'TRELLIS with Gaussian-splat output leads the open models at 1,398. Hunyuan3D 2.1 (1,271) is the only library model in the top five. TRELLIS.2 (1,128) and TripoSR (1,080) are not.',
     cards:[{title:'Image to 3D', sub:'3D Arena · Elo-style score · Higher is better · Axis starts at 1,200', key:'e', vlabel:'Score', base:1200, max:1400, step:50, wide:true, rows:R3D, cols:[['r','#','num'],['n','Model'],['by','Creator'],['e','Score','num'],['v','Votes','num']]}]},
 };
 const fmtNum = v => Number(v).toLocaleString('en-US');
