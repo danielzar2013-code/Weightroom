@@ -630,6 +630,7 @@ const M = [
   {id:'wan22',cat:'video',name:'Wan 2.2 A14B',maker:'Alibaba Wan',params:'27B MoE · 14B active',date:'Jul 2025',variants:[{p:'BF16',gb:64},{p:'FP8',gb:34}],lic:'open',license:'Apache 2.0',tags:[],blurb:'Text and image to video with precise camera and lighting control. Two expert models split the denoising work.',steps:40,q:'Wan2.2',opts:{dur:[5],res:['480p','720p'],audio:false}},
   {id:'wan22-animate',cat:'video',name:'Wan 2.2 Animate',maker:'Alibaba Wan',params:'14B',date:'Sep 2025',variants:[{p:'BF16',gb:40},{p:'FP8',gb:24}],lic:'open',license:'Apache 2.0',tags:[],blurb:'Motion swap. Drive a character photo with the movement from a reference clip, or replace the person in a video.',steps:20,q:'Wan2.2-Animate',needsRef:true,opts:{dur:[5],res:['720p'],audio:false}},
   {id:'hunyuanvideo-15',cat:'video',name:'HunyuanVideo 1.5',maker:'Tencent Hunyuan',params:'8.3B',date:'Nov 2025',variants:[{p:'BF16',gb:28},{p:'FP8',gb:16}],lic:'limited',license:'Tencent Hunyuan Community License',licNote:'Commercial use allowed with conditions. Not licensed in the EU, UK or South Korea.',tags:[],blurb:'Small enough for a 24 GB card, with strong faces and motion for its size.',steps:50,q:'HunyuanVideo-1.5',opts:{dur:[5,10],res:['480p','720p'],audio:false}},
+  {id:'vidu-s3',cat:'video',name:'Vidu S3',maker:'Shengshu Technology',params:'Mini 12.8B–19B dense · Pro 125B–133B MoE',date:'Dec 2026',variants:[{p:'INT8 Mini',gb:48},{p:'W4A8 Pro',gb:99}],lic:'limited',license:'Vidu S3 Community License',licNote:'Free commercial use while revenue from products built on it stays under USD 1 million a year. Above that, Shengshu must authorize use in writing.',tags:['new'],blurb:'Real-time avatar and video-editing models: the avatar turns a reference image and audio into a live talking character, and editing restyles a video from text or reference images.',q:'Vidu-S3'},
 
   {id:'ming-image-02',cat:'image',name:'Ming-Image-0.2-Design',maker:'inclusionAI',params:'6B DiT · 34 GB prompt model (optional)',date:'Nov 2026',variants:[{p:'BF16',gb:80}],lic:'open',license:'MIT',tags:['new','top'],blurb:'Visual design in one model: posters, web pages, product images and layouts with clean, legible text. Open weights under the MIT license, and the top-rated open image model on Artificial Analysis.',steps:12,q:'Ming-Image-0.2-Design'},
   {id:'unlimited-svg',cat:'image',name:'Unlimited-SVG',maker:'Baidu',params:'3.3B MoE · 0.5B active',date:'Nov 2026',variants:[{p:'BF16',gb:8}],lic:'open',license:'MIT',tags:['new'],blurb:'Redraws a picture as a structured, editable SVG file. Give it an image and it returns vector code, with up to 2048-pixel input. Needs a picture; it does not draw from text alone.',steps:1,q:'Unlimited-SVG',needsRef:true},
@@ -1466,7 +1467,7 @@ const QSIZE = {'1:1':[1328,1328],'4:5':[1140,1472],'3:4':[1140,1472],'16:9':[166
 const RUN_NAME = {h3:'MiniMax H3', pollinations:'FLUX on Pollinations', zimage:'Z-Image Turbo', klein:'FLUX.2 [klein] 4B', qwenimg:'Qwen-Image-2.1', hunyuan3d:'Hunyuan3D 2.1', chatterbox:'Chatterbox', ace:'ACE-Step 1.5', pollchat:'gpt-oss-20b'};
 const RUN_HOST = k => (k === 'pollinations' || k === 'pollchat') ? 'Pollinations' : 'Hugging Face';
 /* Library models and key-only APIs that are not connected run on their twin: the same model where a free Space exists, otherwise the closest one. */
-const TWIN = {'eka-1':'pollchat','nemotron-labs-image':'zimage','wemm-video-35b-a3b':'pollchat','qwen4-35b-a3b':'pollchat','minimax-h3':'h3','minimax-h3-singularity':'h3','ltx-25':'h3','wan22':'h3','wan22-animate':'h3','hunyuanvideo-15':'h3',
+const TWIN = {'vidu-s3':'h3','eka-1':'pollchat','nemotron-labs-image':'zimage','wemm-video-35b-a3b':'pollchat','qwen4-35b-a3b':'pollchat','minimax-h3':'h3','minimax-h3-singularity':'h3','ltx-25':'h3','wan22':'h3','wan22-animate':'h3','hunyuanvideo-15':'h3',
   'flux2-dev':'klein','qwen-image-21':'qwenimg','qwen-image':'qwenimg','z-image-turbo':'zimage','flux2-klein':'klein',
   'trellis2':'hunyuan3d','hunyuan3d-21':'hunyuan3d','triposr':'hunyuan3d','hi3d-10':'hunyuan3d',
   'chatterbox-ml':'chatterbox','step-audio-editx':'chatterbox','kokoro':'chatterbox','ace-step-15':'ace',
@@ -2481,10 +2482,10 @@ function modelCards(){
 
 /* ---------- BENCHMARKS ---------- */
 /* Numbers copied from public leaderboards on the read date below. Nothing here is estimated except the "fits in 100 GB" grouping for language models. */
-const BENCH_DATE = 'Dec 7, 2026';
+const BENCH_DATE = 'Dec 8, 2026';
 /* Where each library model stands on a public leaderboard, copied from the boards on RANK_DATE. Higher is better.
    Models missing from RANK are not on the board yet. One board per category, so scores compare within a category only. */
-const RANK_DATE = 'Dec 7, 2026';
+const RANK_DATE = 'Dec 8, 2026';
 const RANK_BOARD = {
   video:{name:'Artificial Analysis Video Arena', what:'text to video, Elo', url:'https://artificialanalysis.ai/video/leaderboard/text-to-video?open-weights=true'},
   image:{name:'Artificial Analysis Image Arena', what:'text to image, Elo', url:'https://artificialanalysis.ai/image/leaderboard/text-to-image?open-weights=true'},
@@ -2494,10 +2495,10 @@ const RANK_BOARD = {
 };
 const RANK_UNIT = {video:'Elo', image:'Elo', '3d':'3D Arena score', speech:'Elo', chat:'Intelligence Index'};
 const RANK = {
-  'minimax-h3':1163, 'ltx-25':937,
-  'ming-image-02':1093, 'h3-image':1065, 'qwen-image-21':1047, 'flux3-klein':1039, 'fibo-20':1037, 'flux2-dev':1000, 'z-image-turbo':936, 'qwen-image':911, 'flux2-klein':838,
+  'minimax-h3':1163, 'ltx-25':936,
+  'ming-image-02':1094, 'h3-image':1066, 'qwen-image-21':1047, 'flux3-klein':1038, 'fibo-20':1038, 'flux2-dev':1000, 'z-image-turbo':936, 'qwen-image':911, 'flux2-klein':839,
   'hunyuan3d-21':1271, 'trellis2':1128, 'triposr':1080,
-  'fish-drama-3':1281, 'ming3-tts':1180, 'phonon-31m':1105, 'step-audio-editx':1099, 'kokoro':1060,
+  'fish-drama-3':1280, 'ming3-tts':1179, 'phonon-31m':1106, 'step-audio-editx':1100, 'kokoro':1060,
   'qwen4-35b-a3b':25, 'ling32-air':23, 'nanbeige43-33b':20, 'inkling2-mini':20, 'qwen38-27b':20, 'k2-horizon-32b':14, 'k2-horizon-mova':14, 'nemotron35-super-vl':14, 'minicpm5-15b':11, 'lfm3-17b':6, 'gpt-oss-120b':4,
 };
 function rankOf(m){
@@ -2528,42 +2529,42 @@ const GROUP_COLOR = {lib:'var(--c-lib)', open:'var(--c-open)', ref:'var(--c-ref)
 const ELO_COLS = [['n','Model'],['e','Elo','num'],['ci','95% CI','num'],['v','Votes','num'],['d','Released']];
 const ELO_RANK_COLS = [['r','#','num'], ...ELO_COLS];
 const T_ROWS = [
-  {n:'Qwen4 35B A3B (Xhigh)', s:'Qwen4 35B A3B', by:'Alibaba', p:'35B · 3B active', ii:25, sp:232, tm:14.7, g:'lib', lib:'qwen4-35b-a3b'},
+  {n:'Qwen4 35B A3B (Xhigh)', s:'Qwen4 35B A3B', by:'Alibaba', p:'35B · 3B active', ii:25, sp:216, tm:15.8, g:'lib', lib:'qwen4-35b-a3b'},
   {n:'Ling-3.2-air', by:'InclusionAI', p:'124B · 5.5B active', ii:23, sp:null, tm:null, g:'lib', lib:'ling32-air'},
   {n:'Nanbeige4.3-33B', by:'Nanbeige', p:'33B', ii:20, sp:null, tm:null, g:'lib', lib:'nanbeige43-33b'},
-  {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:176, tm:14.4, g:'lib', lib:'inkling2-mini'},
-  {n:'Qwen3.8 27B (Xhigh)', s:'Qwen3.8 27B', by:'Alibaba', p:'27B', ii:20, sp:65, tm:28.1, g:'lib', lib:'qwen38-27b'},
+  {n:'Inkling 2 Mini', by:'Thinking Machines', p:'26B · 5.4B active', ii:20, sp:177, tm:14.3, g:'lib', lib:'inkling2-mini'},
+  {n:'Qwen3.8 27B (Xhigh)', s:'Qwen3.8 27B', by:'Alibaba', p:'27B', ii:20, sp:64, tm:28.8, g:'lib', lib:'qwen38-27b'},
   {n:'K2 Horizon 32B', by:'Institute of Foundation Models', p:'32B', ii:14, sp:null, tm:null, g:'lib', lib:'k2-horizon-32b'},
   {n:'K2 Horizon MoVA 36B A4B', s:'K2 Horizon MoVA', by:'Institute of Foundation Models', p:'36B · 4B active', ii:14, sp:null, tm:null, g:'lib', lib:'k2-horizon-mova'},
-  {n:'Nemotron 3.5 Super VL', by:'NVIDIA', p:'120B · 12B active', ii:14, sp:324, tm:4.2, g:'lib', lib:'nemotron35-super-vl'},
+  {n:'Nemotron 3.5 Super VL', by:'NVIDIA', p:'120B · 12B active', ii:14, sp:330, tm:4.1, g:'lib', lib:'nemotron35-super-vl'},
 ];
 const IMG = [
-  {r:1, n:'Ming-Image-0.2-Design', s:'Ming-Image-0.2', by:'inclusionAI', e:1093, ci:'±12', v:5111, d:'Nov 2026', g:'lib', lib:'ming-image-02'},
-  {r:2, n:'H3-Image', by:'MiniMax', e:1065, ci:'±14', v:3658, d:'Nov 2026', g:'lib', lib:'h3-image'},
-  {r:3, n:'Qwen-Image-2.1', by:'Alibaba Qwen', e:1047, ci:'±11', v:6719, d:'Sep 2026', g:'lib', lib:'qwen-image-21'},
-  {r:4, n:'FLUX 3 Image Klein', by:'Black Forest Labs', e:1039, ci:'±11', v:6193, d:'Oct 2026', g:'lib', lib:'flux3-klein'},
-  {r:5, n:'Fibo 2.0', by:'Bria', e:1037, ci:'±11', v:6120, d:'Oct 2026', g:'lib', lib:'fibo-20'},
+  {r:1, n:'Ming-Image-0.2-Design', s:'Ming-Image-0.2', by:'inclusionAI', e:1094, ci:'±12', v:5156, d:'Nov 2026', g:'lib', lib:'ming-image-02'},
+  {r:2, n:'H3-Image', by:'MiniMax', e:1066, ci:'±14', v:3712, d:'Nov 2026', g:'lib', lib:'h3-image'},
+  {r:3, n:'Qwen-Image-2.1', by:'Alibaba Qwen', e:1047, ci:'±11', v:6777, d:'Sep 2026', g:'lib', lib:'qwen-image-21'},
+  {r:4, n:'FLUX 3 Image Klein', by:'Black Forest Labs', e:1038, ci:'±11', v:6233, d:'Oct 2026', g:'lib', lib:'flux3-klein'},
+  {r:5, n:'Fibo 2.0', by:'Bria', e:1038, ci:'±11', v:6157, d:'Oct 2026', g:'lib', lib:'fibo-20'},
 ];
 const T2V = [
-  {r:1, n:'MiniMax H3 (768p)', by:'MiniMax', e:1163, ci:'±11', v:9855, d:'Jul 2026', g:'lib', lib:'minimax-h3'},
-  {r:2, n:'Hyperflow H3', by:'Community', e:1155, ci:'±13', v:6436, d:'Sep 2026', g:'open', run:'A compressed few-step version of MiniMax H3. Not an official MiniMax release'},
-  {r:3, n:'Pika H3 Flex', by:'Pika', e:1121, ci:'±12', v:6679, d:'Oct 2026', g:'open', run:'LoRA adapters on top of MiniMax H3, so it needs the H3 base weights and the same VRAM', lic:'MiniMax H3 Community License'},
-  {r:4, n:'LTX-2.5 Fast', s:'LTX-2.5', by:'Lightricks', e:937, ci:'±13', v:6783, d:'Aug 2026', g:'lib', lib:'ltx-25', note:'Fast and Pro modes score 937 and 931'},
-  {r:6, n:'LTX-2.3 Pro', s:'LTX-2.3', by:'Lightricks', e:882, ci:'±13', v:7209, d:'Mar 2026', g:'open', run:'The previous LTX release'},
+  {r:1, n:'MiniMax H3 (768p)', by:'MiniMax', e:1163, ci:'±11', v:9969, d:'Jul 2026', g:'lib', lib:'minimax-h3'},
+  {r:2, n:'Hyperflow H3', by:'Community', e:1156, ci:'±12', v:6576, d:'Sep 2026', g:'open', run:'A compressed few-step version of MiniMax H3. Not an official MiniMax release'},
+  {r:3, n:'Pika H3 Flex', by:'Pika', e:1120, ci:'±12', v:6815, d:'Oct 2026', g:'open', run:'LoRA adapters on top of MiniMax H3, so it needs the H3 base weights and the same VRAM', lic:'MiniMax H3 Community License'},
+  {r:4, n:'LTX-2.5 Fast', s:'LTX-2.5', by:'Lightricks', e:936, ci:'±13', v:6913, d:'Aug 2026', g:'lib', lib:'ltx-25', note:'Fast and Pro modes score 936 and 931'},
+  {r:6, n:'LTX-2.3 Pro', s:'LTX-2.3', by:'Lightricks', e:881, ci:'±13', v:7335, d:'Mar 2026', g:'open', run:'The previous LTX release'},
 ];
 const I2V = [
-  {r:1, n:'MiniMax H3 (768p)', by:'MiniMax', e:1136, ci:'±13', v:7932, d:'Jul 2026', g:'lib', lib:'minimax-h3'},
-  {r:2, n:'Hyperflow H3', by:'Community', e:1123, ci:'±13', v:8207, d:'Sep 2026', g:'open', run:'A compressed few-step version of MiniMax H3. Not an official MiniMax release'},
-  {r:3, n:'Pika H3 Flex', by:'Pika', e:1114, ci:'±13', v:5932, d:'Oct 2026', g:'open', run:'LoRA adapters on top of MiniMax H3'},
-  {r:4, n:'LTX-2.5 Fast', s:'LTX-2.5', by:'Lightricks', e:917, ci:'±14', v:6143, d:'Aug 2026', g:'lib', lib:'ltx-25', note:'Fast and Pro modes score 917 and 914'},
-  {r:6, n:'LTX-2.3 Pro', s:'LTX-2.3', by:'Lightricks', e:838, ci:'±15', v:6302, d:'Mar 2026', g:'open', run:'The previous LTX release'},
+  {r:1, n:'MiniMax H3 (768p)', by:'MiniMax', e:1136, ci:'±13', v:7962, d:'Jul 2026', g:'lib', lib:'minimax-h3'},
+  {r:2, n:'Hyperflow H3', by:'Community', e:1124, ci:'±12', v:8231, d:'Sep 2026', g:'open', run:'A compressed few-step version of MiniMax H3. Not an official MiniMax release'},
+  {r:3, n:'Pika H3 Flex', by:'Pika', e:1115, ci:'±13', v:5962, d:'Oct 2026', g:'open', run:'LoRA adapters on top of MiniMax H3'},
+  {r:4, n:'LTX-2.5 Fast', s:'LTX-2.5', by:'Lightricks', e:917, ci:'±14', v:6197, d:'Aug 2026', g:'lib', lib:'ltx-25', note:'Fast and Pro modes score 917 and 915'},
+  {r:6, n:'LTX-2.3 Pro', s:'LTX-2.3', by:'Lightricks', e:838, ci:'±15', v:6337, d:'Mar 2026', g:'open', run:'The previous LTX release'},
 ];
 const TTS = [
-  {r:1, n:'Fish Audio Drama 3', s:'Fish Drama 3', by:'Fish Audio', e:1281, ci:'±15', v:2261, d:'Oct 2026', g:'lib', lib:'fish-drama-3'},
-  {r:3, n:'Breeze TTS 2', by:'BreezeBlue', e:1229, ci:'±12', v:3402, d:'Aug 2026', g:'open', run:'3B', lic:'Non-commercial weights'},
-  {r:4, n:'Ming-3.0-tts', by:'inclusionAI', e:1180, ci:'±12', v:3023, d:'Oct 2026', g:'lib', lib:'ming3-tts'},
-  {r:5, n:'Fish Audio S2 Pro', s:'Fish S2 Pro', by:'Fish Audio', e:1107, ci:'±11', v:3200, d:'Mar 2026', g:'open', run:'4.6B', lic:'Fish Audio Research License, non-commercial', note:'Step-Audio-EditX, in your library, is eight points behind at 1,099'},
-  {r:6, n:'Phonon 31M (English)', s:'Phonon 31M', by:'Phonon', e:1105, ci:'±13', v:2204, d:'Oct 2026', g:'lib', lib:'phonon-31m'},
+  {r:1, n:'Fish Audio Drama 3', s:'Fish Drama 3', by:'Fish Audio', e:1280, ci:'±15', v:2339, d:'Oct 2026', g:'lib', lib:'fish-drama-3'},
+  {r:3, n:'Breeze TTS 2', by:'BreezeBlue', e:1229, ci:'±12', v:3436, d:'Aug 2026', g:'open', run:'3B', lic:'Non-commercial weights'},
+  {r:4, n:'Ming-3.0-tts', by:'inclusionAI', e:1179, ci:'±12', v:3057, d:'Oct 2026', g:'lib', lib:'ming3-tts'},
+  {r:5, n:'Phonon 31M (English)', s:'Phonon 31M', by:'Phonon', e:1106, ci:'±13', v:2241, d:'Oct 2026', g:'lib', lib:'phonon-31m'},
+  {r:6, n:'Fish Audio S2 Pro', s:'Fish S2 Pro', by:'Fish Audio', e:1106, ci:'±11', v:3236, d:'Mar 2026', g:'open', run:'4.6B', lic:'Fish Audio Research License, non-commercial', note:'Step-Audio-EditX, in your library, is six points behind at 1,100'},
 ];
 const R3D = [
   {r:2, n:'TRELLIS-3DGS', s:'TRELLIS', by:'Microsoft', e:1398, v:4846, g:'open', run:'Gaussian-splat output. The same model with mesh output scores 1,302', lic:'MIT'},
@@ -2577,7 +2578,7 @@ const BENCH = {
   text:{label:'Language', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis, open source models','https://artificialanalysis.ai/models/open-source']],
     method:TOP_NOTE + ' The Intelligence Index v5.0.1 combines 9 evaluations. Speed and time per task are measured on API providers, not on your GPU. Fit is estimated from parameter count.',
-    take:'Qwen4 35B A3B, which appeared on Hugging Face on December 3, leads at 25. Its BF16 weights are too big for 100 GB, so it fits as the FP8 build. Ling-3.2-air follows at 23 and fits only at 4-bit, at about 68 GB. Nanbeige4.3-33B, Inkling 2 Mini and Qwen3.8 27B tie at 20, and Inkling finishes a task in 14.4 minutes against 28.1 for Qwen3.8. K2 Horizon 32B, K2 Horizon MoVA 36B A4B and Nemotron 3.5 Super VL tie for fifth at 14, so all eight are shown; Nemotron is the fastest of them at 324 tokens per second. All eight are in your library.',
+    take:'Qwen4 35B A3B, which appeared on Hugging Face on December 3, leads at 25. Its BF16 weights are too big for 100 GB, so it fits as the FP8 build. Ling-3.2-air follows at 23 and fits only at 4-bit, at about 68 GB. Nanbeige4.3-33B, Inkling 2 Mini and Qwen3.8 27B tie at 20, and Inkling finishes a task in 14.3 minutes against 28.8 for Qwen3.8. K2 Horizon 32B, K2 Horizon MoVA 36B A4B and Nemotron 3.5 Super VL tie for fifth at 14, so all eight are shown; Nemotron is the fastest of them at 330 tokens per second. All eight are in your library.',
     cards:[
       {title:'Intelligence', sub:'Artificial Analysis Intelligence Index · Higher is better', key:'ii', vlabel:'Intelligence Index', max:25, step:5, wide:true},
       {title:'Output speed', sub:'Output tokens per second on API providers · Higher is better', key:'sp', vlabel:'Tokens per second', max:400, step:100},
@@ -2587,12 +2588,12 @@ const BENCH = {
   image:{label:'Image', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis Image Arena, text to image','https://artificialanalysis.ai/image/leaderboard/text-to-image']],
     method:TOP_NOTE + ' Elo ratings come from blind pairwise votes by people. # is the rank among open-weights models.',
-    take:'Ming-Image-0.2-Design, released on November 25, leads the open image models at 1,093 Elo. H3-Image (1,065), Qwen-Image-2.1 (1,047), FLUX 3 Image Klein (1,039) and Fibo 2.0 (1,037) follow, and all five are now in your library. Ideogram 4.0 (1,024) drops to sixth.',
+    take:'Ming-Image-0.2-Design, released on November 25, leads the open image models at 1,094 Elo. H3-Image (1,066), Qwen-Image-2.1 (1,047), FLUX 3 Image Klein (1,038) and Fibo 2.0 (1,038) follow, and all five are now in your library. Ideogram 4.0 (1,024) drops to sixth.',
     cards:[{title:'Text to image', sub:'AA-Image-T2I v2.1 · Elo · Higher is better · Axis starts at 900', key:'e', vlabel:'Elo', base:900, max:1100, step:50, wide:true, rows:IMG, cols:ELO_RANK_COLS}]},
   video:{label:'Video', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis Video Arena, text to video','https://artificialanalysis.ai/video/leaderboard/text-to-video'],['image to video','https://artificialanalysis.ai/video/leaderboard/image-to-video']],
     method:TOP_NOTE + ' Elo ratings come from blind pairwise votes on videos with audio. # is the rank among open-weights models.',
-    take:'MiniMax H3 leads both boards, at 1,163 Elo for text to video and 1,136 for image to video. Hyperflow H3 (1,155) and Pika H3 Flex (1,121), both built on MiniMax H3, come next. LTX-2.5 trails at 937.',
+    take:'MiniMax H3 leads both boards, at 1,163 Elo for text to video and 1,136 for image to video. Hyperflow H3 (1,156) and Pika H3 Flex (1,120), both built on MiniMax H3, come next. LTX-2.5 trails at 936.',
     cards:[
       {title:'Text to video', sub:'AA-Video-T2V v2.1, with audio · Elo · Higher is better · Axis starts at 800', key:'e', vlabel:'Elo', base:800, max:1200, step:100, rows:T2V, cols:ELO_RANK_COLS},
       {title:'Image to video', sub:'AA-Video-I2V v2.1, with audio · Elo · Higher is better · Axis starts at 800', key:'e', vlabel:'Elo', base:800, max:1200, step:100, rows:I2V, cols:ELO_RANK_COLS},
@@ -2600,7 +2601,7 @@ const BENCH = {
   speech:{label:'Speech', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['Artificial Analysis Speech Arena, provider voices','https://artificialanalysis.ai/text-to-speech/leaderboard']],
     method:TOP_NOTE + ' Elo ratings come from blind pairwise votes on each provider’s own voices. # is the rank among open-weights models.',
-    take:'Fish Audio Drama 3 leads at 1,281 Elo. Three of the five are in your library: Drama 3, Ming-3.0-tts (1,180) and Phonon 31M (1,105). Breeze TTS 2 (1,229) and Fish Audio S2 Pro (1,107) have non-commercial weights. Step-Audio-EditX, in your library, is eight points behind S2 Pro at 1,099.',
+    take:'Fish Audio Drama 3 leads at 1,280 Elo. Three of the five are in your library: Drama 3, Ming-3.0-tts (1,179) and Phonon 31M (1,106). Breeze TTS 2 (1,229) and Fish Audio S2 Pro (1,106) have non-commercial weights. Step-Audio-EditX, in your library, is six points behind S2 Pro at 1,100.',
     cards:[{title:'Text to speech', sub:'AA Speech Arena · Elo · Higher is better · Axis starts at 1,000', key:'e', vlabel:'Elo', base:1000, max:1300, step:100, wide:true, rows:TTS, cols:ELO_RANK_COLS}]},
   '3d':{label:'3D', groups:{lib:'In your library', open:'Not in your library yet'},
     src:[['3D Arena on Hugging Face','https://huggingface.co/spaces/3d-arena/3d-arena']],
